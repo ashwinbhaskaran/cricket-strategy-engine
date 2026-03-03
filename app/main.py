@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 import joblib
 import pandas as pd
@@ -22,6 +23,17 @@ app = FastAPI(
     title="Cricket Strategy Engine API",
     description="Predicts match outcome and win probability based on match situation.",
     version="1.0.0"
+)
+
+# -------------------------------
+# CORS Configuration (IMPORTANT)
+# -------------------------------
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins for now
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # -------------------------------
@@ -52,7 +64,7 @@ class MatchInput(BaseModel):
 
 
 # -------------------------------
-# Response Schema (UPDATED)
+# Response Schema
 # -------------------------------
 class PredictionOutput(BaseModel):
     match_result: str

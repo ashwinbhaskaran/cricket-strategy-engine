@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cricket Strategy Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏏 Cricket Strategy Engine</h1>
+    <p>Predict match outcome based on current situation</p>
+
+    <div class="form">
+        <input type="number" id="overs" placeholder="Overs Completed (0-20)" step="0.1">
+        <input type="number" id="runs" placeholder="Current Runs">
+        <input type="number" id="wickets" placeholder="Wickets Fallen (0-10)">
+        <input type="number" id="run_rate" placeholder="Run Rate" step="0.1">
+        <input type="number" id="target" placeholder="Target Score">
+
+        <button onclick="predictMatch()">Predict</button>
+    </div>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
