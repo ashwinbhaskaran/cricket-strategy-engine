@@ -1,36 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Cricket Strategy Engine</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Cricket Strategy Engine</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+margin:0;
+padding:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:420px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:none;
+}
+
+button{
+background:#22c55e;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+.result{
+margin-top:20px;
+}
+
+#strategyBox{
+margin-top:20px;
+padding:15px;
+background:#111827;
+border-radius:8px;
+}
+
+canvas{
+margin-top:25px;
+}
+
+</style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>🏏 Cricket Strategy Engine</h1>
-    <p>Predict match outcome based on current situation</p>
+<h1>🏏 Cricket Strategy Engine</h1>
+<p>Predict match outcome based on current situation</p>
 
-    <div class="form">
+<div class="form">
 
-        <input type="number" id="overs" placeholder="Overs Completed (0-20)" step="0.1">
+<input type="number" id="overs" placeholder="Overs Completed (0-20)" step="0.1">
 
-        <input type="number" id="runs" placeholder="Current Runs">
+<input type="number" id="runs" placeholder="Current Runs">
 
-        <input type="number" id="wickets" placeholder="Wickets Fallen (0-10)">
+<input type="number" id="wickets" placeholder="Wickets Fallen (0-10)">
 
-        <input type="number" id="target" placeholder="Target Score">
+<input type="number" id="target" placeholder="Target Score">
 
-        <button onclick="predictMatch()">Predict</button>
-
-    </div>
-
-    <div class="result" id="result"></div>
+<button onclick="predictMatch()">Predict</button>
 
 </div>
 
+<div class="result" id="result"></div>
+
+<!-- AI Strategy Box -->
+<div id="strategyBox"></div>
+
+<!-- Win Probability Graph -->
+<div style="margin-top:30px;">
+<canvas id="probabilityChart"></canvas>
+</div>
+
+</div>
+
+<!-- Your JavaScript -->
 <script src="script.js"></script>
 
 </body>
