@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="Cricket Strategy Engine API",
     description="Predicts match outcome and win probability based on match situation.",
-    version="1.1.0"
+    version="1.2.0"
 )
 
 # --------------------------------
@@ -80,7 +80,7 @@ class PredictionOutput(BaseModel):
 def home():
     return {
         "message": "Cricket Strategy Engine API is running",
-        "version": "1.1.0"
+        "version": "1.2.0"
     }
 
 
@@ -111,6 +111,41 @@ def model_info():
         ],
         "description": "Predicts probability of batting team winning the chase"
     }
+
+
+# --------------------------------
+# Feature Importance Endpoint
+# --------------------------------
+@app.get("/feature-importance")
+def feature_importance():
+
+    if model is None:
+        raise HTTPException(status_code=500, detail="Model not loaded")
+
+    try:
+
+        importance = model.feature_importances_
+
+        features = [
+            "overs",
+            "runs",
+            "wickets",
+            "run_rate",
+            "target"
+        ]
+
+        result = {}
+
+        for feature, score in zip(features, importance):
+            result[feature] = round(score * 100, 2)
+
+        return {
+            "feature_importance": result
+        }
+
+    except Exception as e:
+        logger.error(f"Feature importance error: {e}")
+        raise HTTPException(status_code=500, detail="Could not compute feature importance")
 
 
 # --------------------------------
